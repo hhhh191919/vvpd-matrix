@@ -163,6 +163,17 @@ def func_find():
     for i, j in found:
         print('    строка %d, столбец %d' % (i, j))
 
+def func_diagonals():
+    """Функция ж: суммы главной и побочной диагоналей."""
+    n = min(rows, cols)
+    if n == 0:
+        print('  Матрица пуста.')
+        return
+    sum_main = sum(matrix[i][i] for i in range(n))
+    sum_side = sum(matrix[i][cols - 1 - i] for i in range(n))
+    print('  Сумма главной диагонали: %d' % sum_main)
+    print('  Сумма побочной диагонали: %d' % sum_side)
+
 
 FUNCTIONS = [
     ('а', 'сумма элементов и среднее арифметическое', func_sum),
@@ -171,6 +182,7 @@ FUNCTIONS = [
     ('г', 'транспонирование массива', func_transpose),
     ('д', 'сортировка строк', func_sort),
     ('е', 'поиск значения в массиве', func_find),
+    ('ж', 'суммы главной и побочной диагоналей', func_diagonals)
 ]
 
 
