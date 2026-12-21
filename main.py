@@ -32,7 +32,7 @@ def read_int(prompt, low, high):
     """Читает целое число в диапазоне, повторяя ввод при ошибке."""
     while True:
         try:
-            value = int(_ask(prompt))
+            value = int(read_line(prompt))
         except ValueError:
             print('  Ошибка: требуется целое число.')
             continue
@@ -208,7 +208,7 @@ def show_help():
 
 def ask_exit():
     """Подтверждение выхода из программы."""
-    return read_line('Завершить работу? (д/н): ').lower() in ('д', 'y', 'да', 'yes', '')
+    return read_line('Завершить работу? (д/н): ').lower() in ('д', 'y', 'да', 'yes')
 
 
 ACTIONS = [
